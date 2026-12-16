@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetShield | Detection</title>
+  <style>
+:root{
+  --bg:#07111f;
+  --bg2:#0b1728;
+  --panel:rgba(14,29,48,.78);
+  --panel2:#10233a;
+  --line:rgba(148,180,214,.16);
+  --text:#eef6ff;
+  --muted:#8ea5bd;
+  --blue:#43a7ff;
+  --cyan:#4de3ff;
+  --green:#38e6a3;
+  --red:#ff5f70;
+  --yellow:#ffc857;
+  --shadow:0 24px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(67,167,255,.13),transparent 28%),
+    radial-gradient(circle at 85% 85%,rgba(77,227,255,.08),transparent 30%),
+    linear-gradient(135deg,var(--bg),var(--bg2));
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.shell{position:relative;z-index:1;max-width:1240px;margin:auto;padding:0 28px}
+.nav{
+  height:78px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
+.logo{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:#03101e;box-shadow:0 0 30px rgba(67,167,255,.25)
+}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:2px}
+.navlinks{display:flex;align-items:center;gap:7px}
+.navlinks a{padding:10px 14px;color:var(--muted);font-size:14px;border-radius:10px;transition:.2s}
+.navlinks a:hover,.navlinks a.active{color:var(--text);background:rgba(67,167,255,.09)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:12px;padding:13px 18px;font-weight:750;cursor:pointer;transition:.2s
+}
+.btn-primary{color:#04101d;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 12px 30px rgba(67,167,255,.2)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(67,167,255,.3)}
+.btn-ghost{color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.hero{padding:92px 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0 24px}
+h1 span{color:var(--cyan)}
+.lead{max-width:690px;color:var(--muted);font-size:17px;line-height:1.75}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-card,.card{
+  background:linear-gradient(145deg,rgba(20,40,63,.82),rgba(8,20,34,.78));
+  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero-card{padding:26px}
+.status{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.status-badge{padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800;color:var(--green);background:rgba(56,230,163,.09);border:1px solid rgba(56,230,163,.18)}
+.shield{
+  height:240px;border-radius:18px;border:1px solid rgba(77,227,255,.14);
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle,rgba(67,167,255,.13),transparent 55%),#081525
+}
+.shield:before,.shield:after{content:"";position:absolute;border:1px solid rgba(77,227,255,.12);border-radius:50%}
+.shield:before{width:220px;height:220px}.shield:after{width:145px;height:145px}
+.shield-icon{font-size:74px;filter:drop-shadow(0 0 24px rgba(77,227,255,.5))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 70px}
+.stat{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.stat strong{display:block;font-size:27px;margin-bottom:5px}.stat span{color:var(--muted);font-size:12px}
+.section{padding:10px 0 90px}.section-title{font-size:30px;letter-spacing:-.03em;margin-bottom:10px}.section-sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:24px}.card-icon{font-size:25px;margin-bottom:16px}.card h3{font-size:17px;margin-bottom:9px}.card p{color:var(--muted);line-height:1.65;font-size:14px}
+.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+.page{padding:55px 0 80px}.page-head{margin-bottom:28px}.page-head h1{font-size:42px;margin:10px 0}.page-head p{color:var(--muted);line-height:1.6}
+.form-layout{display:grid;grid-template-columns:1fr .75fr;gap:20px}
+.form-card{padding:30px}.field{margin-bottom:18px}.field label{display:block;color:#b7c9da;font-size:13px;font-weight:700;margin-bottom:8px}
+input[type=text],input[type=password],input[type=file]{
+  width:100%;padding:14px 15px;color:var(--text);background:#081525;border:1px solid var(--line);border-radius:11px;outline:none
+}
+input:focus{border-color:rgba(77,227,255,.6);box-shadow:0 0 0 4px rgba(77,227,255,.07)}
+input[type=file]{padding:11px;color:var(--muted)}
+.form-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:15px}
+.login-page{min-height:calc(100vh - 78px);display:grid;place-items:center;padding:55px 0}
+.login-grid{width:min(100%,980px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.login-art{padding:45px;background:linear-gradient(145deg,rgba(67,167,255,.12),rgba(77,227,255,.03));border-right:1px solid var(--line)}
+.login-form{padding:45px;background:rgba(8,20,34,.8)}
+.login-form h1{font-size:36px;margin:0 0 10px}.login-form p{color:var(--muted);margin-bottom:28px}
+.message{padding:12px 14px;border-radius:10px;background:rgba(67,167,255,.08);border:1px solid rgba(67,167,255,.18);color:#bde5ff;margin-bottom:20px;font-size:13px}
+.dropzone{padding:45px 25px;text-align:center;border:1px dashed rgba(77,227,255,.32);border-radius:18px;background:rgba(77,227,255,.025);margin-bottom:18px}
+.dropzone .big{font-size:38px;margin-bottom:10px}.dropzone h3{margin-bottom:6px}.dropzone p{color:var(--muted);font-size:13px}
+.result{padding:36px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);text-align:center}
+.result .result-icon{font-size:55px;margin-bottom:15px}.result h2{font-size:30px;margin-bottom:10px}.result p{color:var(--muted);line-height:1.7}
+.result-content{margin-top:20px;padding:16px;border-radius:12px;text-align:left;background:#081525;border:1px solid var(--line);overflow:auto}
+@media(max-width:850px){
+  .hero,.form-layout,.login-grid{grid-template-columns:1fr;gap:28px}
+  .login-art{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+  .navlinks a{padding:8px}.navlinks a:not(.active){display:none}
+}
+@media(max-width:520px){
+  .shell{padding:0 17px}.nav{height:68px}.brand{font-size:13px}h1{font-size:43px}
+  .page-head h1{font-size:34px}.form-card,.login-form{padding:22px}.hero{padding-top:55px}
+}
+</style>
+  
+</head>
+<body class="">
+
+<div class="shell">
+
+<nav class="nav">
+  <a class="brand" href="index">
+    <span class="logo">⌁</span>
+    <span>NET<span style="color:var(--cyan)">SHIELD</span><small>DNS THREAT INTELLIGENCE</small></span>
+  </a>
+  <div class="navlinks">
+    <a class="active" href="index">Home</a>
+    <a href="Predict">Detection</a>
+    <a href="UserLogin">Login</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="page-head">
+    <div class="eyebrow"><span class="dot"></span> Detection workspace</div>
+    <h1>Adversarial <span>DNS tunnel</span> detection</h1>
+    <p>Upload test data and submit it to the existing prediction endpoint for analysis.</p>
+  </div>
+
+  {% if msg %}<div class="message">{{ msg|safe }}</div>{% endif %}
+
+  <div class="form-layout">
+    <section class="card form-card">
+      <form name="f1" method="post" action="/PredictAction" enctype="multipart/form-data" onsubmit="return validate(this);">
+        <div class="dropzone">
+          <div class="big">⇧</div>
+          <h3>Upload test data</h3>
+          <p>Select the dataset/file used by the existing prediction workflow.</p>
+        </div>
+        <div class="field">
+          <label for="test-data">TEST DATA FILE</label>
+          <input id="test-data" type="file" name="t1">
+        </div>
+        <input type="hidden" name="actionUpdateData" value="">
+        <button class="btn btn-primary" type="submit" style="width:100%">Analyze Traffic →</button>
+        <p class="form-note">The form continues to use the existing <strong>/PredictAction</strong> backend route and the existing <strong>t1</strong> file field.</p>
+      </form>
+    </section>
+
+    <aside class="card form-card">
+      <div class="eyebrow">Analysis pipeline</div>
+      <h2 style="font-size:25px;margin:12px 0 20px">Hybrid neural detection</h2>
+      <div class="card" style="margin-bottom:12px"><strong>01 · Sequence</strong><p style="margin-top:7px">LSTM temporal modelling.</p></div>
+      <div class="card" style="margin-bottom:12px"><strong>02 · Features</strong><p style="margin-top:7px">DNN feature extraction.</p></div>
+      <div class="card"><strong>03 · Classification</strong><p style="margin-top:7px">Normal, attack, and adversarial traffic categories.</p></div>
+    </aside>
+  </div>
+</main>
+<footer class="footer">NETSHIELD · Detection workspace</footer>
+</div>
+<script>
+function validate(formObj) {
+  if (!formObj.t1.value) {
+    alert("Please Upload test data");
+    formObj.t1.focus();
+    return false;
+  }
+  formObj.actionUpdateData.value = "update";
+  return true;
+}
+</script>
+
+</body>
+</html>
